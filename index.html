@@ -77,6 +77,11 @@ h1 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:
 .regua .rotulos{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.16em;color:var(--mut);font-weight:700;margin-top:8px}
 .regua .rotulos .r-stop{color:var(--red)} .regua .rotulos .r-tp{color:var(--green)}
 .acoes{display:flex;gap:14px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.btn-grupo{background:linear-gradient(180deg,#f3d27a,#d9a93f 55%,#a97c22);color:#1c1403;font-weight:800;border-radius:10px;padding:12px 22px;font-size:15px;display:inline-flex;gap:9px;align-items:center;box-shadow:0 6px 24px rgba(217,169,63,.28)}
+#alerta-status{text-align:center;color:var(--mut);font-size:13px;margin-top:12px;line-height:1.5}
+#novo-sinal{display:none;margin-top:16px;border:1px solid var(--green);background:rgba(46,224,111,.12);color:#b9f5cb;border-radius:12px;padding:14px 18px;font-weight:700;text-align:center}
+#novo-sinal.mostrar{display:block;animation:pulsa 1s ease-in-out 6}
+@keyframes pulsa{50%{box-shadow:0 0 0 6px rgba(46,224,111,.18)}}
 .btn-outline{border:1px solid var(--line2);border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;color:#efe6cd;background:rgba(217,169,63,.05)}
 .btn-outline:hover{border-color:var(--gold)}
 /* ===== COLUNA DIREITA ===== */
@@ -194,7 +199,7 @@ footer .logo{justify-content:center}
     </a>
     <div class="menu">
       <a class="ativo" href="#">Início</a><a href="#sinal">Sinais</a><a href="#historico">Histórico</a>
-      <a href="#resultados">Resultados</a><a href="#planos">Acesso free</a>
+      <a href="#resultados">Resultados</a><a href="#planos">Acesso free</a><a href="https://ig.me/j/0IrjClgzp4K3lkKy/" target="_blank" rel="noopener">Grupo de sinais</a>
     </div>
     <span class="pill-mercado"><span class="dot"></span> JANELAS 14H–19H · 20H–23H</span>
     <a class="btn-gold" href="#sinal">✓ Acesso free liberado</a>
@@ -206,7 +211,7 @@ footer .logo{justify-content:center}
       <h1>Sinal de Ouro <em>em tempo real.</em></h1>
       <p class="lead">Análise, entrada e gestão para você operar com mais clareza no XAU/USD. Box + fluxo + TMA, nas janelas 14h–19h e 20h–23h (Brasília). <b style="color:var(--gold2)">Por enquanto, todo o acesso está liberado grátis.</b></p>
 
-      <section class="card" id="sinal">
+      <section class="card" id="sinal" data-signal-id="2026-12-16-1254-venda-3625.89" data-signal-label="VENDA M1 16/12 12h54 entrada 3.625,89">
         <svg class="candles" viewBox="0 0 520 210" preserveAspectRatio="none" aria-hidden="true">
           <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#d9a93f" stop-opacity=".35"/><stop offset="1" stop-color="#d9a93f" stop-opacity="0"/>
@@ -251,9 +256,12 @@ footer .logo{justify-content:center}
         </div>
 
         <div class="acoes">
-          <a class="btn-gold" href="#historico">🔔 Sinais liberados grátis</a>
+          <button class="btn-gold" type="button" id="btn-alertas">🔔 Ativar alertas de sinal novo</button>
+          <a class="btn-grupo" href="https://ig.me/j/0IrjClgzp4K3lkKy/" target="_blank" rel="noopener">👥 Grupo de sinais no Instagram</a>
           <button class="btn-outline" type="button" id="btn-analise" aria-haspopup="dialog">▦ Ver análise</button>
         </div>
+        <p id="alerta-status">Alertas funcionam com esta página aberta: som, aviso visual e notificação do navegador se você permitir. Não é push com a página fechada.</p>
+        <div id="novo-sinal" role="alert"></div>
       </section>
     </main>
 
@@ -336,7 +344,7 @@ footer .logo{justify-content:center}
     <div class="planos">
       <div class="plano destaque"><label>ACESSO ATUAL</label><b>Grátis<small> · liberado</small></b>
         <p>Acesso total aos sinais XAU/USD, análise e histórico 24h. Sem trava e sem página de pagamento.</p>
-        <a class="btn-gold" href="#sinal">Ver o sinal atual →</a></div>
+        <a class="btn-gold" href="#sinal">Ver o sinal atual →</a><a class="btn-outline" style="width:100%;justify-content:center;margin-top:10px;display:inline-flex" href="https://ig.me/j/0IrjClgzp4K3lkKy/" target="_blank" rel="noopener">Entrar no grupo Marllocke XAUBOT →</a></div>
       <div class="plano"><label>REFERÊNCIA FUTURA</label><b>R$ 25<small>/mês</small></b>
         <p>Preço pensado pra quando a assinatura abrir. Hoje não cobra nada.</p>
         <a class="btn-outline" href="#historico">Ver histórico grátis</a></div>
@@ -398,6 +406,51 @@ footer .logo{justify-content:center}
   document.getElementById('fechar-analise').addEventListener('click',fechar);
   fundo.addEventListener('click',function(e){if(e.target===fundo)fechar();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+})();
+
+(function(){
+  var card=document.getElementById('sinal'), btn=document.getElementById('btn-alertas'),
+      status=document.getElementById('alerta-status'), banner=document.getElementById('novo-sinal');
+  var atual=card.dataset.signalId, rotulo=card.dataset.signalLabel, audio=null, ativo=false;
+  try{ localStorage.setItem('marllocke-ultimo-sinal', atual); }catch(e){}
+  function bip(){
+    try{
+      audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+      [880,1174,880].forEach(function(f,i){
+        var o=audio.createOscillator(), g=audio.createGain();
+        o.frequency.value=f; o.type='sine'; g.gain.value=.18;
+        o.connect(g); g.connect(audio.destination);
+        o.start(audio.currentTime+i*.22); o.stop(audio.currentTime+i*.22+.18);
+      });
+    }catch(e){}
+  }
+  function avisar(novoRotulo){
+    banner.textContent='🔔 Sinal novo no site: '+novoRotulo+' — atualize a página para ver entrada, stop e TPs.';
+    banner.classList.add('mostrar'); bip();
+    if('Notification' in window && Notification.permission==='granted'){
+      try{ new Notification('Marllocke XAUBOT — sinal novo', {body:novoRotulo}); }catch(e){}
+    }
+  }
+  function checar(){
+    if(!ativo) return;
+    fetch(location.pathname+'?checagem='+Date.now(), {cache:'no-store'})
+      .then(function(r){return r.text();})
+      .then(function(html){
+        var m=html.match(/data-signal-id="([^"]+)"/), r=html.match(/data-signal-label="([^"]+)"/);
+        if(m && m[1]!==atual){ atual=m[1]; avisar(r?r[1]:'novo sinal de ouro'); }
+      }).catch(function(){});
+  }
+  btn.addEventListener('click', function(){
+    ativo=true; bip();
+    btn.textContent='🔔 Alertas ativados nesta página';
+    status.textContent='Alertas ativados: deixo esta página aberta e aviso com som e destaque quando um sinal novo aparecer aqui. Com a página fechada, não chega push.';
+    if('Notification' in window && Notification.permission==='default'){
+      Notification.requestPermission().then(function(p){
+        if(p==='granted') status.textContent+=' Notificação do navegador permitida.';
+      });
+    }
+    setInterval(checar, 60000); checar();
+  });
 })();
 </script>
 </body>
