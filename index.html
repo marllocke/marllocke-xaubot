@@ -119,6 +119,25 @@ td.compra{color:var(--green);font-weight:700} td.venda{color:var(--red);font-wei
 .badge.tp{color:var(--green);border-color:rgba(46,224,111,.5);background:rgba(46,224,111,.1)}
 .badge.stop{color:var(--red);border-color:rgba(255,77,77,.5);background:rgba(255,77,77,.1)}
 .obs{color:var(--dim);font-size:13px;margin-top:12px;line-height:1.55}
+.badge.aberto{color:var(--gold2);border-color:rgba(217,169,63,.55);background:rgba(217,169,63,.1)}
+.hist-scroll{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:16px;margin-top:16px}
+.hist-scroll table{margin-top:0;border:none;border-radius:0}
+.hist-scroll thead th{position:sticky;top:0;background:#14110a;z-index:1}
+button.btn-outline{cursor:pointer;font-family:inherit}
+.modal-fundo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:50;padding:18px;overflow:auto}
+.modal-fundo.aberto{display:flex;align-items:flex-start;justify-content:center}
+.modal{max-width:680px;width:100%;margin:4vh auto;border:1px solid var(--line2);border-radius:20px;padding:26px;
+  background:linear-gradient(160deg,#171208,#0c0a06);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.modal h2{font-size:26px;margin:6px 0 4px}
+.modal .fechar{float:right;background:none;border:1px solid var(--line2);color:var(--txt);border-radius:9px;
+  width:38px;height:38px;font-size:18px;cursor:pointer}
+.modal .grade{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.modal .item{border:1px solid rgba(217,169,63,.25);border-radius:13px;padding:14px;background:rgba(0,0,0,.35)}
+.modal .item label{font-size:10px;letter-spacing:.16em;color:var(--mut);font-weight:800}
+.modal .item b{display:block;font-size:18px;margin-top:5px}
+.modal .item p,.modal .leitura{color:var(--mut);font-size:14px;line-height:1.6;margin-top:4px}
+.modal .leitura{border-top:1px solid rgba(217,169,63,.18);padding-top:14px}
+@media(max-width:640px){.modal .grade{grid-template-columns:1fr}}
 /* ===== PLANOS (banner do mockup) ===== */
 .banner{margin-top:34px;border:1px solid var(--line2);border-radius:20px;padding:28px;
   background:radial-gradient(600px 260px at 12% 0%,rgba(217,169,63,.18),transparent 60%),linear-gradient(160deg,#171208,#0c0a06);
@@ -210,30 +229,30 @@ footer .logo{justify-content:center}
           <div class="ativo"><span class="barras">🪙</span>
             <div><h2>XAU/USD</h2><p>Ouro Spot • M1 • box + fluxo + TMA</p></div>
           </div>
-          <span class="atualizado"><span class="dot"></span> Último sinal: 15/12 às 22h53</span>
+          <span class="atualizado"><span class="dot"></span> Último sinal: 16/12 às 12h54 · spot 12h58</span>
         </div>
 
         <div class="lados">
           <div class="lado compra"><b>↑ COMPRA</b><span>TENDÊNCIA DE ALTA</span></div>
           <div class="lado venda"><b>↓ VENDA</b><span>TENDÊNCIA DE BAIXA</span></div>
-          <div class="preco"><b>3.683,60</b><span>ENTRADA DO ÚLTIMO SINAL · USD/ONÇA</span></div>
+          <div class="preco"><b>3.625,89</b><span>ENTRADA DO ÚLTIMO SINAL · USD/ONÇA</span></div>
         </div>
 
         <div class="niveis">
-          <div class="nivel"><label>◎ ENTRADA</label><b>3.683,60</b><small>15/12 · 22h53 · M1</small></div>
-          <div class="nivel stop"><label>🛡 STOP LOSS</label><b>3.693,60</b><small>−10,00 no lote 0,01</small></div>
-          <div class="nivel tp"><label>◎ TP1</label><b>3.673,60 ✓</b><small>+10,00 · batido às 23h10</small></div>
-          <div class="nivel tp"><label>◎ TP2</label><b>3.668,60</b><small>+15,00 de distância</small></div>
+          <div class="nivel"><label>◎ ENTRADA</label><b>3.625,89</b><small>16/12 · 12h54 · M1 · em aberto</small></div>
+          <div class="nivel stop"><label>🛡 STOP LOSS</label><b>3.635,89</b><small>−10,00 no lote 0,01</small></div>
+          <div class="nivel tp"><label>◎ TP1</label><b>3.615,89</b><small>+10,00 de distância</small></div>
+          <div class="nivel tp"><label>◎ TP2</label><b>3.610,89</b><small>+15,00 de distância</small></div>
         </div>
 
         <div class="regua">
           <div class="trilho"></div>
-          <div class="rotulos"><span class="r-stop">STOP</span><span>ENTRADA</span><span class="r-tp">TP1 ✓</span><span class="r-tp">TP2</span></div>
+          <div class="rotulos"><span class="r-stop">STOP</span><span>ENTRADA</span><span class="r-tp">TP1</span><span class="r-tp">TP2</span></div>
         </div>
 
         <div class="acoes">
           <a class="btn-gold" href="#planos">🔔 Receber os sinais</a>
-          <a class="btn-outline" href="#historico">▦ Ver análise e histórico</a>
+          <button class="btn-outline" type="button" id="btn-analise" aria-haspopup="dialog">▦ Ver análise</button>
         </div>
       </section>
     </main>
@@ -263,32 +282,52 @@ footer .logo{justify-content:center}
       </section>
 
       <section class="panel">
-        <h3>Placar do dia <span style="color:var(--mut);font-weight:500;font-size:13px">15/12 · janelas novas</span></h3>
+        <h3>Placar 24h <span style="color:var(--mut);font-weight:500;font-size:13px">M1 · M3 · M5</span></h3>
         <div class="placar">
-          <div><b class="ok">✓ 2</b><span>TPs batidos</span></div>
-          <div><b class="bad">✕ 1</b><span>Stops</span></div>
-          <div><b class="trofeu">♛ 67%</b><span>Acerto do dia · +$10 simulado</span></div>
+          <div><b class="ok">✓ 12</b><span>TPs batidos</span></div>
+          <div><b class="bad">✕ 7</b><span>Stops</span></div>
+          <div><b class="trofeu">♛ 63%</b><span>12 de 19 resolvidos · 1 aberto</span></div>
         </div>
         <div class="mini">
-          <div class="linha"><span class="hora"><b>22:53</b>VENDA</span> 3.683,60 → TP1 <span class="res pos">+$10,00</span></div>
-          <div class="linha"><span class="hora"><b>22:13</b>VENDA</span> 3.694,42 → TP1 <span class="res pos">+$10,00</span></div>
-          <div class="linha"><span class="hora"><b>16:48</b>COMPRA</span> 3.716,44 → STOP* <span class="res neg">−$10,00</span></div>
+          <div class="linha"><span class="hora"><b>12:54</b>VENDA M1</span> 3.625,89 <span class="res" style="color:var(--gold2);background:rgba(217,169,63,.12)">ABERTO</span></div>
+          <div class="linha"><span class="hora"><b>10:29</b>VENDA M1</span> 3.639,86 → TP1 <span class="res pos">+$10,00</span></div>
+          <div class="linha"><span class="hora"><b>09:30</b>VENDA M1</span> 3.656,09 → TP1 <span class="res pos">+$10,00</span></div>
         </div>
       </section>
     </aside>
   </div>
 
   <section class="hist" id="historico">
-    <div class="hist-head"><h2>Histórico de sinais</h2><a class="ver" href="#planos">Ver todos →</a></div>
+    <div class="hist-head"><h2>Histórico de sinais — últimas 24h</h2><a class="ver" href="#planos">Ver planos →</a></div>
+    <p class="obs" style="margin-top:6px">M1, M3 e M5 de 15/12 à tarde até 16/12 às 12h58 (Brasília), spot consolidado. Sinais de madrugada/manhã são estudo, fora das janelas de operação 14h–19h e 20h–23h.</p>
+    <div class="hist-scroll">
     <table>
-      <thead><tr><th>DATA/HORA</th><th>TIPO</th><th>ENTRADA</th><th>STOP</th><th class="hide-m">TP1</th><th class="hide-m">TP2</th><th>RESULTADO</th></tr></thead>
+      <thead><tr><th>DATA/HORA</th><th>TEMPO</th><th>TIPO</th><th>ENTRADA</th><th>STOP</th><th class="hide-m">TP1</th><th class="hide-m">TP2</th><th>RESULTADO</th></tr></thead>
       <tbody>
-        <tr><td>15/12 · 22:53</td><td class="venda">↓ VENDA</td><td>3.683,60</td><td>3.693,60</td><td class="hide-m">3.673,60</td><td class="hide-m">3.668,60</td><td><span class="badge tp">TP1 ✓ 23h10</span></td></tr>
-        <tr><td>15/12 · 22:13</td><td class="venda">↓ VENDA</td><td>3.694,42</td><td>3.704,42</td><td class="hide-m">3.684,42</td><td class="hide-m">3.679,42</td><td><span class="badge tp">TP1 ✓ 22h32</span></td></tr>
-        <tr><td>15/12 · 16:48</td><td class="compra">↑ COMPRA</td><td>3.716,44</td><td>3.706,44</td><td class="hide-m">3.726,44</td><td class="hide-m">3.731,44</td><td><span class="badge stop">STOP*</span></td></tr>
+        <tr><td>16/12 · 12:54</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.625,89</td><td>3.635,89</td><td class="hide-m">3.615,89</td><td class="hide-m">3.610,89</td><td><span class="badge aberto">EM ABERTO</span></td></tr>
+        <tr><td>16/12 · 10:29</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.639,86</td><td>3.649,86</td><td class="hide-m">3.629,86</td><td class="hide-m">3.624,86</td><td><span class="badge tp">TP1 ✓ 10h30</span></td></tr>
+        <tr><td>16/12 · 09:30</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.656,09</td><td>3.666,09</td><td class="hide-m">3.646,09</td><td class="hide-m">3.641,09</td><td><span class="badge tp">TP1 ✓ 10h10</span></td></tr>
+        <tr><td>16/12 · 09:13</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.660,61</td><td>3.650,61</td><td class="hide-m">3.670,61</td><td class="hide-m">3.675,61</td><td><span class="badge stop">STOP 10h06</span></td></tr>
+        <tr><td>16/12 · 07:48</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.653,57</td><td>3.663,57</td><td class="hide-m">3.643,57</td><td class="hide-m">3.638,57</td><td><span class="badge stop">STOP 08h38</span></td></tr>
+        <tr><td>16/12 · 07:15</td><td>M5</td><td class="venda">↓ VENDA</td><td>3.655,92</td><td>3.665,92</td><td class="hide-m">3.645,92</td><td class="hide-m">3.640,92</td><td><span class="badge tp">TP1 ✓ 10h10</span></td></tr>
+        <tr><td>16/12 · 06:36</td><td>M3</td><td class="venda">↓ VENDA</td><td>3.660,43</td><td>3.670,43</td><td class="hide-m">3.650,43</td><td class="hide-m">3.645,43</td><td><span class="badge tp">TP1 ✓ 07h51</span></td></tr>
+        <tr><td>16/12 · 06:03</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.662,28</td><td>3.672,28</td><td class="hide-m">3.652,28</td><td class="hide-m">3.647,28</td><td><span class="badge tp">TP1 ✓ 06h21</span></td></tr>
+        <tr><td>16/12 · 05:20</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.670,91</td><td>3.680,91</td><td class="hide-m">3.660,91</td><td class="hide-m">3.655,91</td><td><span class="badge tp">TP1 ✓ 06h06</span></td></tr>
+        <tr><td>16/12 · 03:28</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.679,79</td><td>3.689,79</td><td class="hide-m">3.669,79</td><td class="hide-m">3.664,79</td><td><span class="badge tp">TP1 ✓ 05h15</span></td></tr>
+        <tr><td>16/12 · 03:10</td><td>M5</td><td class="venda">↓ VENDA</td><td>3.681,24</td><td>3.691,24</td><td class="hide-m">3.671,24</td><td class="hide-m">3.666,24</td><td><span class="badge tp">TP1 ✓ 05h11</span></td></tr>
+        <tr><td>16/12 · 02:00</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.686,39</td><td>3.696,39</td><td class="hide-m">3.676,39</td><td class="hide-m">3.671,39</td><td><span class="badge tp">TP1 ✓ 03h32</span></td></tr>
+        <tr><td>16/12 · 01:59</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.689,41</td><td>3.679,41</td><td class="hide-m">3.699,41</td><td class="hide-m">3.704,41</td><td><span class="badge stop">STOP 03h16</span></td></tr>
+        <tr><td>16/12 · 01:25</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.691,81</td><td>3.681,81</td><td class="hide-m">3.701,81</td><td class="hide-m">3.706,81</td><td><span class="badge stop">STOP 02h47</span></td></tr>
+        <tr><td>16/12 · 00:51</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.689,86</td><td>3.679,86</td><td class="hide-m">3.699,86</td><td class="hide-m">3.704,86</td><td><span class="badge stop">STOP 03h15</span></td></tr>
+        <tr><td>15/12 · 22:53</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.683,60</td><td>3.693,60</td><td class="hide-m">3.673,60</td><td class="hide-m">3.668,60</td><td><span class="badge tp">TP1 ✓ 23h10</span></td></tr>
+        <tr><td>15/12 · 22:13</td><td>M1</td><td class="venda">↓ VENDA</td><td>3.694,42</td><td>3.704,42</td><td class="hide-m">3.684,42</td><td class="hide-m">3.679,42</td><td><span class="badge tp">TP1 ✓ 22h32</span></td></tr>
+        <tr><td>15/12 · 16:48</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.716,44</td><td>3.706,44</td><td class="hide-m">3.726,44</td><td class="hide-m">3.731,44</td><td><span class="badge stop">STOP* 17h55</span></td></tr>
+        <tr><td>15/12 · 15:48</td><td>M3</td><td class="compra">↑ COMPRA</td><td>3.719,67</td><td>3.709,67</td><td class="hide-m">3.729,67</td><td class="hide-m">3.734,67</td><td><span class="badge stop">STOP 17h33</span></td></tr>
+        <tr><td>15/12 · 13:45</td><td>M3</td><td class="compra">↑ COMPRA</td><td>3.696,44</td><td>3.686,44</td><td class="hide-m">3.706,44</td><td class="hide-m">3.711,44</td><td><span class="badge tp">TP1 ✓ 14h35</span></td></tr>
       </tbody>
     </table>
-    <p class="obs">*Compra das 16h48 andou 50% do caminho pro TP1, a proteção foi anunciada (0 a 0 ou travar 20% do lucro) e o preço voltou na entrada antes do stop no papel. Quem protegeu saiu sem perda ou com lucro travado. Resultado simulado lote 0,01, TP +$10 e stop −$10, antes do spread. Stop contado junto, sem esconder perda.</p>
+    </div>
+    <p class="obs">Placar 24h: 12 TP1, 7 stops e 1 em aberto, somando M1/M3/M5 (sinais de tempos diferentes podem se sobrepor). Resultado simulado lote 0,01, TP +$10 e stop −$10, antes do spread. Stop contado junto, sem esconder perda. *Compra das 16h48 andou 50% do caminho pro TP1, a proteção foi anunciada (0 a 0 ou travar 20% do lucro) e o preço voltou na entrada antes do stop no papel.</p>
   </section>
 
   <section class="banner" id="planos">
@@ -329,5 +368,40 @@ footer .logo{justify-content:center}
     <div class="feat"><div class="icone">♛</div><h4>4. ASSINATURA SIMPLES</h4><p>1 sinal free por dia, R$ 25/mês ou R$ 210/ano, direto ao ponto.</p></div>
   </section>
 </div>
+
+<div class="modal-fundo" id="modal-analise" role="dialog" aria-modal="true" aria-labelledby="analise-titulo">
+  <div class="modal">
+    <button class="fechar" type="button" id="fechar-analise" aria-label="Fechar análise">✕</button>
+    <span class="tag">ANÁLISE DO SINAL ATUAL</span>
+    <h2 id="analise-titulo">↓ VENDA M1 · 16/12 às 12h54</h2>
+    <p style="color:var(--mut)">Entrada 3.625,89 · Stop 3.635,89 · TP1 3.615,89 · TP2 3.610,89 · em aberto no spot das 12h58 (3.619,48)</p>
+    <div class="grade">
+      <div class="item"><label>BOX (ALGOALPHA M1)</label><b>3.626,67 – 3.636,31</b>
+        <p>Sinal nasceu no rompimento do fundo da box, com o fluxo vendedor confirmando no candle fechado.</p></div>
+      <div class="item"><label>EMA200</label><b>3.640,05</b>
+        <p>Preço abaixo da EMA200, tendência vendedora. Distância de $14,16: movimento já esticado, cuidado pra não perseguir.</p></div>
+      <div class="item"><label>NO M3</label><b>Sem confirmação nova</b>
+        <p>Último sinal M3 foi a venda das 06h36, que bateu TP1. Sem box ativa no M3 agora.</p></div>
+      <div class="item"><label>TMA M5</label><b>Tendência de VENDA</b>
+        <p>TMA M5 em 3.638,04 apontando pra venda, no mesmo lado. Último sinal do TMA foi compra às 11h55, então não é confirmação limpa. Sem box ativa no M5.</p></div>
+      <div class="item"><label>PROBABILIDADE HISTÓRICA</label><b>60% em 146 sinais</b>
+        <p>Estudo spot de 4 semanas, TP $10 antes do stop $10, sem spread (score 2/3). Referência, não promessa.</p></div>
+      <div class="item"><label>GESTÃO</label><b>Proteção aos 50%</b>
+        <p>Andando até 3.620,89, mover stop pro 0 a 0 (3.625,89) ou travar 20% do lucro (3.623,89).</p></div>
+    </div>
+    <p class="leitura"><b style="color:var(--gold2)">Leitura:</b> venda a favor da EMA200 e da tendência do TMA M5, mas nasceu fora das janelas de operação (12h54, janela abre às 14h), já andou boa parte do caminho pro TP1 e está esticada da média. É sinal de estudo no histórico, não é pra correr atrás do preço. Confira no seu gráfico e opere por sua conta e risco.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var fundo=document.getElementById('modal-analise');
+  function abrir(){fundo.classList.add('aberto');document.body.style.overflow='hidden';}
+  function fechar(){fundo.classList.remove('aberto');document.body.style.overflow='';}
+  document.getElementById('btn-analise').addEventListener('click',abrir);
+  document.getElementById('fechar-analise').addEventListener('click',fechar);
+  fundo.addEventListener('click',function(e){if(e.target===fundo)fechar();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')fechar();});
+})();
+</script>
 </body>
 </html>
