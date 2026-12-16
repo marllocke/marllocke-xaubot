@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marllocke XAUBOT — Sinais de Ouro</title>
+<style>
+  :root{--bg:#0d0d0f;--card:#17171b;--gold:#d4af37;--gold2:#f1d27a;--text:#f2f2f2;--muted:#a7a7ad;--green:#2ecc71;--red:#e74c3c;--line:#2a2a30}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#2a2210,var(--bg));color:var(--text)}
+  .wrap{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+  header{text-align:center;padding:28px 0 8px} h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:.5px} h1 span{color:var(--gold)}
+  .sub{color:var(--muted);margin-top:8px} .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .label{color:var(--gold2);font-size:13px;text-transform:uppercase;letter-spacing:1.5px} .big{font-size:clamp(22px,5vw,34px);font-weight:800;margin:8px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px} .box{background:#101014;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .box small{color:var(--muted);display:block} .box b{font-size:20px} .green{color:var(--green)} .red{color:var(--red)} .gold{color:var(--gold2)}
+  table{width:100%;border-collapse:collapse;font-size:15px} th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left} th{color:var(--muted);font-weight:600}
+  .btn{display:block;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#111;font-weight:800;text-decoration:none;padding:16px;border-radius:12px;font-size:18px}
+  .note{color:var(--muted);font-size:13px;line-height:1.5} footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>MARLLOCKE <span>XAUBOT</span></h1><p class="sub">Sinais de ouro (XAU/USD) · Box + Fluxo + TMA · M1</p></header>
+
+<section class="card">
+  <div class="label">Sinal atual</div>
+  <div class="big">Sem sinal aberto agora</div>
+  <p class="note">Janelas de sinais (Brasília): tarde seg–sex 14h–19h · noite dom–qui 20h–23h. O próximo sinal aparece aqui com entrada, stop, TP1 e TP2.</p>
+  <div class="grid">
+    <div class="box"><small>Último sinal</small><b class="red">VENDA 22h53</b></div>
+    <div class="box"><small>Entrada</small><b>3683,60</b></div>
+    <div class="box"><small>Stop</small><b class="red">3693,60</b></div>
+    <div class="box"><small>TP1</small><b class="green">3673,60 ✓</b></div>
+    <div class="box"><small>TP2</small><b>3668,60</b></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="label">Placar do dia — 15/12/2026 (janelas novas)</div>
+  <div class="big"><span class="green">2 TP1</span> · <span class="red">1 stop</span> · <span class="gold">+$10 simulado</span></div>
+  <p class="note">Lote 0,01, TP1 +$10 e stop −$10, antes do spread. Stop contado junto, sem esconder perda.</p>
+</section>
+
+<section class="card">
+  <div class="label">Histórico recente</div>
+  <table>
+    <tr><th>Data/hora</th><th>Lado</th><th>Entrada</th><th>Stop</th><th>TP1</th><th>Resultado</th></tr>
+    <tr><td>15/12 16h48</td><td class="green">COMPRA</td><td>3716,44</td><td>3706,44</td><td>3726,44</td><td class="red">Stop no papel*</td></tr>
+    <tr><td>15/12 22h13</td><td class="red">VENDA</td><td>3694,42</td><td>3704,42</td><td>3684,42</td><td class="green">TP1 ✓ 22h32</td></tr>
+    <tr><td>15/12 22h53</td><td class="red">VENDA</td><td>3683,60</td><td>3693,60</td><td>3673,60</td><td class="green">TP1 ✓ 23h10</td></tr>
+  </table>
+  <p class="note">*Compra das 16h48 andou 50% do caminho pro TP1, proteção foi anunciada (0 a 0 ou travar 20% do lucro) e voltou na entrada antes do stop. Quem protegeu saiu sem perda ou com lucro travado.</p>
+</section>
+
+<section class="card">
+  <div class="label">Planos</div>
+  <div class="big">1 sinal free por dia</div>
+  <div class="grid">
+    <div class="box"><small>Free</small><b>1 sinal/dia</b></div>
+    <div class="box"><small>Mensal</small><b class="gold">R$ 25/mês</b></div>
+    <div class="box"><small>Anual (30% off)</small><b class="gold">R$ 210/ano</b></div>
+  </div>
+  <p class="note">Acesso completo aos sinais em tempo real nas janelas 14h–19h e 20h–23h. Pagamento ainda não ligado — botão de demonstração. Em breve, assinatura com Pix.</p>
+  <a class="btn" href="#" onclick="alert('Assinatura em breve. Pagamento ainda não ligado.');return false;">Assinar — em breve</a>
+</section>
+
+<footer>Estudo/simulação, sem promessa de lucro. Resultado passado não garante resultado futuro. Confira no seu gráfico e opere por sua conta e risco.</footer>
+</div></body></html>
