@@ -234,7 +234,7 @@ footer .logo{justify-content:center}
           <div class="ativo"><span class="barras">🪙</span>
             <div><h2>XAU/USD</h2><p>Ouro Spot • M1 • box + fluxo + TMA</p></div>
           </div>
-          <span class="atualizado"><span class="dot"></span> Último sinal: 16/12 às 22h58 · COMPRA M1 · dentro do operacional 20h–23h · feed 24h</span>
+          <span class="atualizado"><span class="dot"></span> Último sinal: 16/12 às 22h58 · COMPRA M1 · TP1 cheio às 23h12 · feed 24h</span>
         </div>
 
         <div class="lados">
@@ -292,12 +292,12 @@ footer .logo{justify-content:center}
       <section class="panel">
         <h3>Placar 24h <span style="color:var(--mut);font-weight:500;font-size:13px">M1 · M3 · M5</span></h3>
         <div class="placar">
-          <div><b class="ok">✓ 0</b><span>TP1 cheios</span></div>
+          <div><b class="ok">✓ 1</b><span>TP1 cheios</span></div>
           <div><b class="trofeu">🛡 0</b><span>Proteção · 0 a 0 / trava 20%</span></div>
           <div><b class="bad">✕ 1</b><span>Stops diretos</span></div>
         </div>
         <div class="mini">
-          <div class="linha"><span class="hora"><b>22:58</b>COMPRA M1</span> 3.672,04 → em aberto <span class="res">aguardando</span></div>
+          <div class="linha"><span class="hora"><b>22:58</b>COMPRA M1</span> 3.672,04 → proteção 50% 23h06 · TP1 cheio 23h12 <span class="res pos">+$10,00</span></div>
           <div class="linha"><span class="hora"><b>20:32</b>COMPRA M1</span> 3.672,65 → stop direto 20h39 <span class="res neg">−$10,00</span></div>
           <div class="linha"><span class="hora"><b>19:45</b>COMPRA M1</span> 3.651,24 → proteção 50% 20h00 · TP1 20h03 <span class="res pos">+$10,00</span></div>
         </div>
@@ -307,18 +307,18 @@ footer .logo{justify-content:center}
 
   <section class="hist" id="historico">
     <div class="hist-head"><h2>Histórico de sinais — últimas 24h</h2><a class="ver" href="#planos">Acesso free →</a></div>
-    <p class="obs" style="margin-top:6px">Novo ciclo de 24h a partir de 16/12 às 20h00 (Brasília), spot consolidado. A compra das 19h45 nasceu na pausa, antes do novo ciclo, e bateu TP1 às 20h03: aparece no histórico, mas não entra no placar do ciclo novo. A compra das 20h32, primeiro sinal depois da abertura, conta no ciclo e deu stop direto. A compra das 22h58 está em aberto.</p>
+    <p class="obs" style="margin-top:6px">Novo ciclo de 24h a partir de 16/12 às 20h00 (Brasília), spot consolidado. A compra das 19h45 nasceu na pausa, antes do novo ciclo, e bateu TP1 às 20h03: aparece no histórico, mas não entra no placar do ciclo novo. A compra das 20h32, primeiro sinal depois da abertura, conta no ciclo e deu stop direto. A compra das 22h58 tocou a proteção 50% às 23h06 e bateu TP1 cheio às 23h12.</p>
     <div class="hist-scroll">
     <table>
       <thead><tr><th>DATA/HORA</th><th>TEMPO</th><th>TIPO</th><th>ENTRADA</th><th>STOP</th><th class="hide-m">TP1</th><th class="hide-m">TP2</th><th>RESULTADO</th></tr></thead>
       <tbody>
-        <tr><td>16/12 · 22:58</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.672,04</td><td>3.662,04</td><td class="hide-m">3.682,04</td><td class="hide-m">3.687,04</td><td><span class="badge">EM ABERTO</span></td></tr>
+        <tr><td>16/12 · 22:58</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.672,04</td><td>3.662,04</td><td class="hide-m">3.682,04</td><td class="hide-m">3.687,04</td><td><span class="badge tp">TP1 CHEIO ✓ 23h12 · proteção 23h06</span></td></tr>
         <tr><td>16/12 · 20:32</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.672,65</td><td>3.662,65</td><td class="hide-m">3.682,65</td><td class="hide-m">3.687,65</td><td><span class="badge stop">STOP DIRETO 20h39</span></td></tr>
         <tr><td>16/12 · 19:45</td><td>M1</td><td class="compra">↑ COMPRA</td><td>3.651,24</td><td>3.641,24</td><td class="hide-m">3.661,24</td><td class="hide-m">3.666,24</td><td><span class="badge tp">TP1 ✓ 20h03 · proteção 20h00</span></td></tr>
       </tbody>
     </table>
     </div>
-    <p class="obs">Placar do novo ciclo (desde 16/12 às 20h): 0 TP1 cheios, 0 proteções (0 a 0 / breakeven ou trava de 20% = +$2) e 1 stop direto (compra das 20h32, −$10 simulado); compra das 22h58 em aberto, ainda fora do placar. A compra das 19h45 bateu TP1 às 20h03, mas nasceu antes do ciclo e fica fora do placar. Sinal protegido NÃO conta como stop: separação TP1 / proteção / stop direto. TP1 +$10, trava 20% +$2, 0 a 0 $0 e stop direto −$10 no lote 0,01, antes do spread. Ciclo anterior conferido (15/12 20h–16/12 15h48), gerenciado com a trava: 9 TP1 cheios + 5 proteções/travas + 5 stops diretos = +$50 simulado, sem esconder perda. Estudo/simulação, sem promessa.</p>
+    <p class="obs">Placar do novo ciclo (desde 16/12 às 20h): 1 TP1 cheio (compra das 22h58, proteção 50% às 23h06 e TP1 às 23h12, +$10 simulado), 0 proteções (0 a 0 / breakeven ou trava de 20% = +$2) e 1 stop direto (compra das 20h32, −$10 simulado); saldo do ciclo $0 antes do spread. A compra das 19h45 bateu TP1 às 20h03, mas nasceu antes do ciclo e fica fora do placar. Sinal protegido NÃO conta como stop: separação TP1 / proteção / stop direto. TP1 +$10, trava 20% +$2, 0 a 0 $0 e stop direto −$10 no lote 0,01, antes do spread. Ciclo anterior conferido (15/12 20h–16/12 15h48), gerenciado com a trava: 9 TP1 cheios + 5 proteções/travas + 5 stops diretos = +$50 simulado, sem esconder perda. Estudo/simulação, sem promessa.</p>
   </section>
 
   <section class="banner" id="planos">
@@ -365,7 +365,7 @@ footer .logo{justify-content:center}
     <button class="fechar" type="button" id="fechar-analise" aria-label="Fechar análise">✕</button>
     <span class="tag">ANÁLISE DO SINAL ATUAL</span>
     <h2 id="analise-titulo">↑ COMPRA M1 · 16/12 às 22h58</h2>
-    <p style="color:var(--mut)">Entrada 3.672,04 · Stop 3.662,04 · TP1 3.682,04 · TP2 3.687,04 · em aberto</p>
+    <p style="color:var(--mut)">Entrada 3.672,04 · Stop 3.662,04 · TP1 3.682,04 · TP2 3.687,04 · proteção 50% às 23h06 · TP1 cheio às 23h12</p>
     <div class="grade">
       <div class="item"><label>BOX (ALGOALPHA M1)</label><b>3.664,70 – 3.675,05</b>
         <p>Sinal nasceu dentro da box ativa (formada 22h41), a 70,9% da altura dela, com fluxo comprador no candle fechado. Teto 3.675,05 é a primeira parede.</p></div>
